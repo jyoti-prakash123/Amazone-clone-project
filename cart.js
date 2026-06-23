@@ -3,7 +3,7 @@ const totalPriceEl = document.getElementById("totalPrice");
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-function displayCart() {
+function displayCart(){
 
     cartItemsContainer.innerHTML = "";
 
@@ -21,7 +21,14 @@ function displayCart() {
 
     cart.forEach((item,index)=>{
 
-        total += parseInt(item.price.replace("₹",""));
+        if(!item.quantity){
+            item.quantity = 1;
+        }
+
+        const price =
+        parseInt(item.price.replace("₹",""));
+
+        total += price * item.quantity;
 
         cartItemsContainer.innerHTML += `
 
@@ -34,6 +41,22 @@ function displayCart() {
                 <h2>${item.name}</h2>
 
                 <h3>${item.price}</h3>
+
+                <div class="quantity-box">
+
+                    <button onclick="decreaseQty(${index})">
+                        -
+                    </button>
+
+                    <span>${item.quantity}</span>
+
+                    <button onclick="increaseQty(${index})">
+                        +
+                    </button>
+
+                </div>
+
+                <br>
 
                 <button onclick="removeItem(${index})">
                     Remove
@@ -48,6 +71,44 @@ function displayCart() {
     });
 
     totalPriceEl.innerText = `₹${total}`;
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+}
+
+function increaseQty(index){
+
+    cart[index].quantity++;
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    displayCart();
+}
+
+function decreaseQty(index){
+
+    if(cart[index].quantity > 1){
+
+        cart[index].quantity--;
+
+    }
+    else{
+
+        cart.splice(index,1);
+
+    }
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    displayCart();
 }
 
 function removeItem(index){
@@ -62,12 +123,20 @@ function removeItem(index){
     displayCart();
 }
 
+window.increaseQty = increaseQty;
+window.decreaseQty = decreaseQty;
 window.removeItem = removeItem;
 
 displayCart();
 
 document.getElementById("checkoutBtn")
 .addEventListener("click",()=>{
+
+    if(cart.length === 0){
+
+          alert("🛒 Your cart is empty! Please add products first.");
+        return;
+    }
 
     window.location.href = "checkout.html";
 

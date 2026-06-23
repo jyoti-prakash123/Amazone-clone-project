@@ -68,3 +68,25 @@ h1{
     cursor:pointer;
     font-weight:bold;
 }
+
+.quantity-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0;
+}
+
+.quantity-box button{
+    width:35px;
+    height:35px;
+    border:none;
+    background:#ffd814;
+    cursor:pointer;
+    font-size:20px;
+    border-radius:5px;
+}
+
+.quantity-box span{
+    font-size:18px;
+    font-weight:bold;
+}
