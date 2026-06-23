@@ -93,7 +93,15 @@ const allProducts = {
         price: "₹999", 
         rating: "⭐⭐⭐⭐☆ (4.4)", 
         desc: "Trendy and comfortable casual wear for daily use and outings"
-    }
+    },
+    homeProducts: {
+    img: "https://images-eu.ssl-images-amazon.com/images/G/31/img22/BAU/Oct/186X116_1._SY116_CB606110532_.jpg",
+    name: "Home Essentials Combo",
+    price: "₹1299",
+    rating: "⭐⭐⭐⭐☆ (4.5)",
+    desc: "Premium home essentials set including kitchen, cleaning, and daily-use household products."
+}
+
 };
 
 function renderProduct(product){

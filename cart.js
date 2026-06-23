@@ -69,10 +69,6 @@ displayCart();
 document.getElementById("checkoutBtn")
 .addEventListener("click",()=>{
 
-    localStorage.removeItem("cart");
-
-    alert("Order Placed Successfully!");
-
-    location.reload();
+    window.location.href = "checkout.html";
 
 });
